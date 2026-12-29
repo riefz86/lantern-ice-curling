@@ -1,0 +1,39 @@
+/* Lantern Ice — page shell and overlay panels. The game itself is canvas. */
+* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100vh; display: grid; place-items: center;
+  background: radial-gradient(1200px 700px at 78% 20%, #4a3428 0%, #10283f 55%, #060f1e 100%);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #eaf3f8;
+}
+#stage { position: relative; width: min(1280px, 100vw); }
+canvas {
+  display: block; width: 100%; height: auto; border-radius: 14px;
+  box-shadow: 0 24px 70px rgba(0,0,0,0.55), 0 0 0 2px rgba(255,190,110,0.25);
+  cursor: crosshair; touch-action: none;
+}
+.panel {
+  position: absolute; left: 40px; top: 100px; width: 624px; max-width: 92%;
+  background: rgba(7, 20, 38, 0.93); border: 2px solid rgba(245,166,35,0.75);
+  border-radius: 20px; padding: 26px 32px 22px; backdrop-filter: blur(3px);
+  box-shadow: 0 18px 50px rgba(0,0,0,0.5);
+}
+.panel.hidden { display: none; }
+.panel h1 { margin: 0 0 8px; font-family: Georgia, serif; font-size: 46px; color: #ffe9bd; }
+.panel h2 { margin: 0 0 10px; font-family: Georgia, serif; font-size: 32px; color: #ffe9bd; }
+.tag { font-size: 16.5px; line-height: 1.5; color: #cfe3ee; margin: 0 0 18px; }
+.lantern { color: #f5a623; } .tide { color: #19b8a6; }
+.row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin: 12px 0; }
+button {
+  font: inherit; font-weight: 700; color: #eaf3f8; cursor: pointer;
+  background: #173a56; border: 2px solid rgba(160,200,225,0.45);
+  border-radius: 12px; padding: 10px 16px; transition: transform 0.08s, background 0.15s;
+}
+button:hover { background: #1f4c70; transform: translateY(-1px); }
+button.big { font-size: 18px; padding: 14px 20px; background: #8a4d08; border-color: #f5a623; }
+button.big:hover { background: #a85f0c; }
+button.chosen { background: #0b6e63; border-color: #19b8a6; }
+.keys { color: #8fb2c6; font-size: 13.5px; margin: 14px 0 0; }
+#tutorial ol { font-size: 15.5px; line-height: 1.55; color: #d7e9ef; padding-left: 22px; }
+#tutorial li { margin: 7px 0; }
+#matchStats { font-size: 15.5px; line-height: 1.65; color: #d7e9ef; margin-bottom: 14px; }
+#matchStats b { color: #ffe9bd; }

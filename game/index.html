@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Ice — Harbour Curling at First Light</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <canvas id="game" width="1280" height="720"></canvas>
+
+  <section id="menu" class="panel">
+    <h1>🏮 Lantern Ice</h1>
+    <p class="tag">Harbour curling at first light. You skip the amber <b class="lantern">LANTERN</b>
+      stones against the teal <b class="tide">TIDE</b> skip. Closest to the button scores —
+      guards, freezes and takeouts decide who keeps the hammer.</p>
+    <div class="row">
+      <button id="quickBtn" class="big">⚡ Quick match · 4 ends</button>
+      <button id="fullBtn" class="big">🏆 Full match · 8 ends</button>
+    </div>
+    <div class="row" id="difficultyRow">
+      <span>Opponent:</span>
+      <button data-diff="harbour">Harbour · easy</button>
+      <button data-diff="club" class="chosen">Club · medium</button>
+      <button data-diff="skip">Skip · hard</button>
+    </div>
+    <div class="row">
+      <button id="howBtn">📖 How to play</button>
+      <button id="soundBtn">🔊 Sound on</button>
+    </div>
+    <p class="keys">Mouse aims · hold &amp; release throws · Q/E curl · wiggle mouse or hold S to sweep</p>
+  </section>
+
+  <section id="tutorial" class="panel hidden">
+    <h2>How to play</h2>
+    <ol>
+      <li><b>Aim</b> with the mouse — the red dots preview the first stretch of the line, curl included.</li>
+      <li><b>Curl:</b> Q / E turn the handle. A spinning stone bends sideways, most as it slows.</li>
+      <li><b>Weight:</b> hold mouse or Space to charge, release to deliver. Keys 1–4 call
+        Draw, Guard, Takeout or Freeze weight.</li>
+      <li><b>Sweep!</b> While your stone slides, wiggle the mouse or hold S. Brushing polishes
+        the ice: the stone runs farther and straighter. Watch the brush trail.</li>
+      <li><b>Scoring:</b> only the team closest to the button scores, one point per stone
+        beating the opponent's best. The team that did not score gets the <b>hammer</b>
+        (last stone) next end; a blank end keeps it.</li>
+      <li><b>Free guard zone:</b> before the fifth stone, opponent guards in front of the
+        house cannot be removed. A stone stopping short of the hog line is taken off.</li>
+      <li>R replays your last shot · P pauses · M mutes · T this page · Esc menu.</li>
+    </ol>
+    <button id="closeTutorial" class="big">Back to the ice</button>
+  </section>
+
+  <section id="gameOver" class="panel hidden">
+    <h1 id="winnerTitle">Match over</h1>
+    <p id="winnerText" class="tag"></p>
+    <div id="matchStats"></div>
+    <div class="row">
+      <button id="againBtn" class="big">↻ Play again</button>
+      <button id="menuBtn" class="big">Menu</button>
+    </div>
+  </section>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
